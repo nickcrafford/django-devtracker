@@ -1,0 +1,15 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+  <title>Devtracker</title>
+  <head>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/ui-lightness/jquery-ui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="{% static 'css/devtracker.css' %}" media="screen" />
+  </head>
+  <body>
+    {% block content %}{% endblock %}
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script type="text/javascript" src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="{% static 'js/devtracker.js' %}"></script>
+  </body>
+</html>

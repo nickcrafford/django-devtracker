@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:19
+    environment:
+      POSTGRES_PASSWORD: devtracker
+      POSTGRES_USER: devtracker
+      POSTGRES_DB: devtracker
+    ports:
+      - "${DEVTRACKER_DB_PORT:-5437}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devtracker -d devtracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  web:
+    build: .
+    image: devtracker
+    command: wait-for-it db:5432 -- bash -c "python3 manage.py migrate && python3 manage.py runserver 0.0.0.0:8000"
+    environment:
+      POSTGRES_DB: devtracker
+      POSTGRES_USER: devtracker
+      POSTGRES_PASSWORD: devtracker
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      DJANGO_DEBUG: "true"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+    volumes:
+      - .:/code
+      - /code/.venv
+    ports:
+      - "${DEVTRACKER_PORT:-8001}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
