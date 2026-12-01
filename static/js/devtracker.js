@@ -60,7 +60,7 @@ $(document).ready(function() {
     if($("#crud_form").length > 0) {
         //console.log($("#crud_form").children();
         var idx=0;
-        $('#crud_form p input[readonly!="readonly"]:first').focus();
+        $('#crud_form p input:not([readonly]):first').focus();
     }
 
     $(".datePicker").datepicker();
